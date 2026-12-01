@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatórios</title>
+  <link rel="stylesheet" href="../estilo/style.css">
+  <link rel="stylesheet" href="../estilo/sidebar.css">
+  <script>window.FW_SIDEBAR_BASE = "../";</script>
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar__fundo" id="sidebarFundo"></div>
+
+    <div class="app-conteudo">
+      <header class="topo-mobile">
+        <button type="button" class="btn-abrir-menu" id="btnAbrirMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <div class="marca">Gerenciador de Fazendas</div>
+      </header>
+
+      <main>
+        <h1 id="tituloRelatorios">Relatórios</h1>
+        <p class="sub" id="subRelatorios">Em breve.</p>
+
+        <section class="secao">
+          <div class="secao-topo"><h2>Em construção</h2></div>
+          <p style="padding: 8px 4px 20px; color: var(--suave);">
+            Os relatórios deste módulo ainda estão sendo desenvolvidos. Assim que ficarem prontos,
+            vão aparecer aqui.
+          </p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="usuario">
+    <span class="avatar" aria-hidden="true">L</span>
+    <span>Luiz</span>
+  </div>
+
+  <script src="../scripts/sessao.js"></script>
+  <script src="../scripts/config-fazenda.js"></script>
+  <script src="../scripts/sidebar.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const modulo = new URLSearchParams(location.search).get("modulo") || "";
+      if (modulo) {
+        document.title = `Relatórios — ${modulo}`;
+        document.getElementById("tituloRelatorios").textContent = `Relatórios — ${modulo}`;
+        document.getElementById("subRelatorios").textContent = `Relatórios do módulo ${modulo}. Em breve.`;
+      }
+    });
+  </script>
+</body>
+</html>

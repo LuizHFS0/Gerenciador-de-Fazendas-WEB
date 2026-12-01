@@ -1,0 +1,197 @@
+/* ==========================================================================
+   BARRA LATERAL (SIDEBAR) — navegação em acordeão
+   Depende das variáveis já definidas em style.css (:root)
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  align-items: stretch;
+}
+
+.sidebar {
+  width: 264px;
+  flex: none;
+  background: var(--campo);
+  color: var(--palha);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* versões antigas do Edge/IE */
+  z-index: 150;
+}
+.sidebar::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+.sidebar__marca {
+  display: flex;
+  align-items: center;
+  height: 68px;
+  padding: 0 20px;
+  font-family: var(--fonte-exibicao, inherit);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--papel);
+  white-space: nowrap;
+  flex: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar__nav {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.sidebar__nav::-webkit-scrollbar { display: none; }
+
+.sidebar__rodape {
+  flex: none;
+  padding: 14px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* link de topo sem filhos (ex.: Menu principal) */
+.nav-link-topo {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  border-radius: var(--raio-sm, 7px);
+  color: #c7d8c0;
+  text-decoration: none;
+  font-size: 0.925rem;
+  font-weight: 500;
+  transition: var(--transicao);
+}
+.nav-link-topo:hover { background: rgba(255, 255, 255, 0.08); color: var(--papel); }
+.nav-link-topo.ativo { background: rgba(255, 255, 255, 0.15); color: var(--papel); font-weight: 600; }
+
+/* grupo em acordeão */
+.nav-grupo { margin-bottom: 4px; }
+
+.nav-grupo__cabecalho {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--raio-sm, 7px);
+  color: #c7d8c0;
+  font: inherit;
+  font-size: 0.925rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transicao);
+}
+.nav-grupo__cabecalho:hover { background: rgba(255, 255, 255, 0.08); color: var(--papel); }
+.nav-grupo__cabecalho[aria-expanded="true"] { color: var(--papel); }
+
+.nav-grupo__seta {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  transition: transform 0.15s ease;
+}
+.nav-grupo__cabecalho[aria-expanded="true"] .nav-grupo__seta { transform: rotate(180deg); }
+
+.nav-grupo__itens {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease;
+}
+.nav-grupo__itens a {
+  display: block;
+  padding: 8px 12px 8px 30px;
+  color: #a9bfa1;
+  text-decoration: none;
+  font-size: 0.875rem;
+  border-radius: var(--raio-sm, 7px);
+  transition: var(--transicao);
+}
+.nav-grupo__itens a:hover { background: rgba(255, 255, 255, 0.08); color: var(--papel); }
+.nav-grupo__itens a.ativo {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--papel);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--dourado, #c3922f);
+}
+
+/* conteúdo principal ao lado da sidebar */
+.app-conteudo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* barra de topo só visível no celular (traz o botão de abrir o menu) */
+.topo-mobile {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  height: 56px;
+  padding: 0 16px;
+  background: var(--campo);
+  color: var(--palha);
+  position: sticky;
+  top: 0;
+  z-index: 140;
+}
+.topo-mobile .marca { font-weight: 600; color: var(--papel); }
+.btn-abrir-menu {
+  background: transparent;
+  border: 0;
+  color: var(--papel);
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.sidebar__fundo {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 18, 12, 0.5);
+  z-index: 140;
+}
+
+@media (max-width: 860px) {
+  .topo-mobile { display: flex; }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: min(280px, 82vw);
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+  .sidebar.aberta { transform: translateX(0); }
+
+  .sidebar__fundo.visivel { display: block; }
+
+  .app-conteudo { width: 100%; }
+}
+
+/* destaque temporário usado para apontar a barra de ações depois de um link do menu */
+.destaque-temporario {
+  animation: destaquePiscar 1.4s ease;
+}
+@keyframes destaquePiscar {
+  0%, 100% { box-shadow: none; }
+  20%, 60% { box-shadow: 0 0 0 3px var(--dourado); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .destaque-temporario { animation: none; }
+  .nav-grupo__itens, .nav-grupo__seta, .sidebar { transition: none; }
+}

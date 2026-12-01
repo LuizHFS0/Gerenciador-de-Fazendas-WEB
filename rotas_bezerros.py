@@ -187,6 +187,36 @@ def instalar_rotas_bezerros(app, consultar, executar, conectar, registrar_log):
         return {"touros": consultar("""SELECT id, nome, brinco, raca FROM animais
                                        WHERE ativo = 1 AND sexo = 'Macho' ORDER BY nome""")}
 
+        # ---------- listagem de bezerros (página Reprodução) ----------
+    @app.get("/bezerros")
+    def listar_bezerros():
+        sincronizar_status_reprodutivo(conectar)
+        bezerros = consultar("""
+            SELECT a.id, a.brinco, a.nome, a.sexo, a.raca, a.data_nascimento, a.status,
+                   m.nome AS mae_nome, m.brinco AS mae_brinco,
+                   COALESCE(p.nome, a.pai_texto) AS pai_nome,
+                   pt.tipo_parto
+            FROM animais a
+            LEFT JOIN animais m ON m.id = a.mae_id
+            LEFT JOIN animais p ON p.id = a.pai_id
+            LEFT JOIN partos_bezerros pb ON pb.animal_id = a.id
+            LEFT JOIN partos pt ON pt.id = pb.parto_id
+            WHERE a.ativo = 1 AND a.mae_id IS NOT NULL
+            ORDER BY a.data_nascimento DESC, a.id DESC
+        """)
+
+        hoje = date.today()
+        inicio_mes = hoje.replace(day=1).isoformat()
+        return {
+            "bezerros": bezerros,
+            "resumo": {
+                "total": len(bezerros),
+                "machos": sum(1 for b in bezerros if b["sexo"] == "Macho"),
+                "femeas": sum(1 for b in bezerros if b["sexo"] == "Fêmea"),
+                "nascidos_no_mes": sum(1 for b in bezerros if b["data_nascimento"] >= inicio_mes),
+            },
+        }
+
     # ---------- visão da vaca: ciclo atual, linha do tempo, histórico e crias ----------
     def montar_linha_do_tempo(ciclo, vaca, cfg):
         eventos = consultar("SELECT * FROM eventos_reprodutivos WHERE ciclo_id = ? ORDER BY data, id", (ciclo["id"],))

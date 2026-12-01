@@ -5,58 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dashboard</title>
     <link rel="stylesheet" href="estilo/style.css">
+    <link rel="stylesheet" href="estilo/sidebar.css">
+    <script>window.FW_SIDEBAR_BASE = "";</script>
 </head>
     <body>
 
-    <header class="topo">
-    <div class="marca">Gerenciador de Fazendas</div>
-    <nav aria-label="Navegação principal" style="display:contents">
-        <ul class="menu">
-        <li><a href="../front-end/dashboard.html" class="ativo" aria-current="page">Menu principal</a></li>
-        <li><a href="./paginas/animais.html">Animais</a></li>
-        <li><a href="./paginas/maquinas.html">Máquinas</a></li>
-        <li><a href="./paginas/estoque.html">Estoque</a></li>
-        <li><a href="./paginas/funcionarios.html">Funcionários</a></li>
-        <li><a href="./paginas/fazenda.html">Fazenda</a></li>
-        <li><a href="./paginas/utilitarios.html">Utilitários</a></li>
-        </ul>
-    </nav>
-    <div class="usuario">
-        <span>Luiz</span>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div class="sidebar__fundo" id="sidebarFundo"></div>
+
+      <div class="app-conteudo">
+        <header class="topo-mobile">
+          <button type="button" class="btn-abrir-menu" id="btnAbrirMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+          <div class="marca">Gerenciador de Fazendas</div>
+        </header>
+
+        <main>
+        <h1>Menu principal</h1>
+        <p class="sub">Resumo da fazenda hoje.</p>
+
+        <section class="resumo" aria-label="Resumo">
+            <div class="indicador"><strong id="animais-ativos">0</strong><span>Animais ativos</span><small style="display:block"><b id="animais-parceria">0</b> em parceria</small></div>
+            <div class="indicador"><strong id="maquinas-em-operacao">0</strong><span>Máquinas em operação</span></div>
+            <div class="indicador"><strong id="estoque-baixo">0</strong><span>Itens com estoque baixo</span></div>
+            <div class="indicador"><strong id="funcionarios-ativos">0</strong><span>Funcionários ativos</span></div>
+        </section>
+
+        <section class="painel">
+            <div class="caixa">
+            <h2>Últimas movimentações de estoque</h2>
+            <table>
+                <thead><tr><th>Data/Hora</th><th>Tipo</th><th>Usuário</th><th>Descrição</th></tr></thead>
+                <tbody id="corpoTabela"></tbody>
+            </table>
+            </div>
+
+            <div class="caixa">
+            <div class="caixa-topo">
+                <h2>Alertas</h2>
+                <a href="./paginas/alertas.html">Ver todos</a>
+            </div>
+            <div id="listaAlertas" aria-live="polite"><p class="alertas-vazio">Carregando alertas...</p></div>
+            </div>
+        </section>
+        </main>
+      </div>
     </div>
-    </header>
 
-    <main>
-    <h1>Menu principal</h1>
-    <p class="sub">Resumo da fazenda hoje.</p>
+    <div class="usuario">
+      <span class="avatar" aria-hidden="true">L</span>
+      <span>Luiz</span>
+    </div>
 
-    <section class="resumo" aria-label="Resumo">
-        <div class="indicador"><strong id="animais-ativos">0</strong><span>Animais ativos</span><small style="display:block"><b id="animais-parceria">0</b> em parceria</small></div>
-        <div class="indicador"><strong id="maquinas-em-operacao">0</strong><span>Máquinas em operação</span></div>
-        <div class="indicador"><strong id="estoque-baixo">0</strong><span>Itens com estoque baixo</span></div>
-        <div class="indicador"><strong id="funcionarios-ativos">0</strong><span>Funcionários ativos</span></div>
-    </section>
-
-    <section class="painel">
-        <div class="caixa">
-        <h2>Últimas movimentações de estoque</h2>
-        <table>
-            <thead><tr><th>Data/Hora</th><th>Tipo</th><th>Usuário</th><th>Descrição</th></tr></thead>
-            <tbody id="corpoTabela"></tbody>
-        </table>
-        </div>
-
-        <div class="caixa">
-        <div class="caixa-topo">
-            <h2>Alertas</h2>
-            <a href="./paginas/alertas.html">Ver todos</a>
-        </div>
-        <div id="listaAlertas" aria-live="polite"><p class="alertas-vazio">Carregando alertas...</p></div>
-        </div>
-    </section>
-    </main>
-        <script src="scripts/sessao.js"></script>
-        <script src="./scripts/config-fazenda.js"></script>
-        <script src="./scripts/script.js"></script>
+    <script src="scripts/sessao.js"></script>
+    <script src="./scripts/config-fazenda.js"></script>
+    <script src="scripts/sidebar.js"></script>
+    <script src="./scripts/script.js"></script>
     </body>
 </html>

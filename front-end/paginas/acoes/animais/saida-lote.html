@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saída de lote</title>
+  <link rel="stylesheet" href="../../../estilo/style.css">
+  <link rel="stylesheet" href="../../../estilo/sidebar.css">
+  <script>window.FW_SIDEBAR_BASE = "../../../";</script>
+  <style>
+    .grupo-saida { border: 1px solid #dcd8c8; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+    .grupo-saida .topo-grupo { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .grupo-saida input[type=number] { width: 90px; }
+    .grupo-saida details { margin-top: 6px; }
+    .grupo-saida .animais-grupo { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 12px; margin-top: 6px; max-height: 160px; overflow: auto; }
+    .pc-titulo { font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+    .pc-bloco { margin-top: 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar__fundo" id="sidebarFundo"></div>
+
+    <div class="app-conteudo">
+      <header class="topo-mobile">
+        <button type="button" class="btn-abrir-menu" id="btnAbrirMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <div class="marca">Gerenciador de Fazendas</div>
+      </header>
+
+      <main>
+        <h1>Saída de lote em parceria</h1>
+        <p class="sub" id="semLotes" hidden>Não há lote em parceria com animais no momento.</p>
+
+        <form id="formSaidaLote" novalidate>
+          <section class="secao">
+            <div class="secao-topo"><h2>Lote</h2></div>
+            <div class="campo largo"><label for="sLote">Lote</label><select id="sLote"></select></div>
+            <p class="dica" id="sResumo"></p>
+          </section>
+
+          <section class="secao">
+            <div class="secao-topo"><h2>Quantos animais saem de cada grupo</h2></div>
+            <div id="sGrupos"></div>
+            <label class="pc-bloco" style="display:block"><input type="checkbox" id="sPesoIndividual"> Informar o peso de cada animal que sai</label>
+            <p class="dica">Sem escolha manual, saem os animais mais antigos de cada grupo. Os registros ficam guardados.</p>
+          </section>
+
+          <section class="secao">
+            <div class="secao-topo"><h2>Detalhes da saída</h2></div>
+            <div class="grade">
+              <div class="campo"><label for="sMotivo">Motivo</label><select id="sMotivo"></select></div>
+              <div class="campo"><label for="sData">Data da saída</label><input type="date" id="sData"></div>
+              <div class="campo largo"><label for="sDestino">Destino</label><input type="text" id="sDestino" maxlength="120"></div>
+              <div class="campo largo"><label for="sObs">Observações</label><textarea id="sObs" rows="2" maxlength="500"></textarea></div>
+            </div>
+            <div id="sAutorizacao" class="pc-bloco" hidden>
+              <label for="sSenha">Senha de confirmação do gerente</label>
+              <input type="password" id="sSenha" autocomplete="off">
+            </div>
+          </section>
+
+          <p class="erro" id="erroSaida" role="alert" hidden></p>
+          <div class="rodape-modal">
+            <button type="button" class="secundario" id="btnCancelarSaida">Cancelar</button>
+            <button type="submit" class="perigo" id="confirmarSaida">Registrar saída</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <div class="usuario">
+    <span class="avatar" aria-hidden="true">L</span>
+    <span>Luiz</span>
+  </div>
+
+  <!-- Peso de saída: só aparece quando "Informar o peso de cada animal que sai" está marcado -->
+  <dialog id="modalPesosSaida">
+    <h2>Peso de saída</h2>
+    <p class="dica">Preencha só os que quiser (kg). O valor em cinza é o último peso registrado.</p>
+    <div id="pesosSaidaScroll" style="max-height:50vh;overflow:auto">
+      <table style="width:100%">
+        <thead><tr><th>Animal</th><th>Brinco</th><th>Peso (kg)</th></tr></thead>
+        <tbody id="corpoPesosSaida"></tbody>
+      </table>
+    </div>
+    <p class="erro" id="erroPesosSaida" role="alert" hidden></p>
+    <div class="rodape-modal">
+      <button type="button" class="secundario" id="voltarPesosSaida">Voltar</button>
+      <button type="button" class="perigo" id="confirmarPesosSaida">Confirmar saída</button>
+    </div>
+  </dialog>
+
+  <dialog id="modalLoteVazio">
+    <h2>Lote sem animais</h2>
+    <p>Todos os animais desse lote saíram. Para desativá-lo, use Fazenda → Gestão de lotes.</p>
+    <div class="rodape-modal"><button type="button" data-fechar="modalLoteVazio">Entendi</button></div>
+  </dialog>
+
+  <script src="../../../scripts/sessao.js"></script>
+  <script src="../../../scripts/config-fazenda.js"></script>
+  <script src="../../../scripts/sidebar.js"></script>
+  <script src="../../../scripts/acoes/saida-lote.js"></script>
+</body>
+</html>

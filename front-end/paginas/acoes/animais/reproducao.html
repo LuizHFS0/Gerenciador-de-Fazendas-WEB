@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bezerros</title>
+  <link rel="stylesheet" href="../../../estilo/style.css">
+  <link rel="stylesheet" href="../../../estilo/sidebar.css">
+  <script>window.FW_SIDEBAR_BASE = "../../../";</script>
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar__fundo" id="sidebarFundo"></div>
+
+    <div class="app-conteudo">
+      <header class="topo-mobile">
+        <button type="button" class="btn-abrir-menu" id="btnAbrirMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <div class="marca">Gerenciador de Fazendas</div>
+      </header>
+
+      <main>
+        <h1>Bezerros</h1>
+        <p class="sub">Acompanhe os bezerros nascidos na fazenda.</p>
+
+        <div class="resumo" id="resumoCards">
+        <div class="indicador">
+            <strong id="totalBezerros">—</strong>
+            <span>Total de bezerros</span>
+        </div>
+        <div class="indicador">
+            <strong id="machosFemeas">—</strong>
+            <span>Machos × Fêmeas</span>
+        </div>
+        <div class="indicador">
+            <strong id="nascidosMes">—</strong>
+            <span>Nascidos no mês</span>
+        </div>
+        <a class="indicador" href="alertas.html" style="text-decoration:none">
+            <strong id="totalAvisos">—</strong>
+            <span>Avisos pendentes</span>
+        </a>
+        </div>
+
+        <div class="barra-acoes">
+          <div class="campo-busca">
+            <label for="busca">Pesquisar (brinco/nome/mãe):</label>
+            <input type="text" id="busca">
+          </div>
+          <div class="botoes">
+            <select id="filtroSexo">
+              <option value="">Sexo (todos)</option>
+              <option value="Macho">Macho</option>
+              <option value="Fêmea">Fêmea</option>
+            </select>
+            <select id="filtroParto">
+              <option value="">Parto (todos)</option>
+              <option value="unico">Único</option>
+              <option value="gemeos">Gêmeos</option>
+            </select>
+            <button type="button" id="btnPesquisar">Pesquisar</button>
+          </div>
+        </div>
+
+        <p class="dica" style="margin-bottom:12px">Dê dois cliques em um bezerro para ver as informações dele.</p>
+
+        <div class="tabela-area">
+          <table id="tabela">
+            <thead>
+              <tr>
+                <th>Brinco</th>
+                <th>Nome</th>
+                <th>Nascimento</th>
+                <th>Idade</th>
+                <th>Sexo</th>
+                <th>Parto</th>
+                <th>Mãe</th>
+                <th>Pai</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="corpoTabela"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="usuario">
+    <span class="avatar" aria-hidden="true">L</span>
+    <span></span>
+  </div>
+
+  <script src="../../../scripts/sessao.js"></script>
+  <script src="../../../scripts/config-fazenda.js"></script>
+  <script src="../../../scripts/sidebar.js"></script>
+  <script src="../../../scripts/reproducao.js"></script>
+</body>
+</html>

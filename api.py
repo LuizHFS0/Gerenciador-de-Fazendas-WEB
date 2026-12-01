@@ -17,6 +17,7 @@ from pathlib import Path
 from banco_fazenda import conectar
 import configuracoes
 from validacao import MOTIVOS_BAIXA
+from filtro_back import ConfigFiltro, montar_filtro
 
 from logs import registrar_log, nome_de
 
@@ -271,6 +272,55 @@ def consultar_animal(animal_id: int):
     if not r:
         raise HTTPException(status_code=404, detail="Animal não encontrado.")
     return r[0]
+CONFIG_ANIMAIS = ConfigFiltro(
+    campos_busca=["a.nome", "a.brinco"],
+    campos_exatos=[
+        ("status", "a.status"),
+        ("sexo", "a.sexo"),
+        ("lote_id", "a.lote_id"),
+        ("raca", "a.raca"),
+    ],
+    campos_ordenar={
+        "nome": "a.nome",
+        "data_nascimento": "a.data_nascimento",
+        "peso_atual": "a.peso_atual",
+    },
+    ordenar_padrao="a.nome",
+    coluna_ativo="a.ativo",  # prefixado porque "lote" também tem coluna "ativo"
+)
+
+
+@app.get("/animais")
+def listar_animais(
+    busca: str = None, status: str = None, sexo: str = None,
+    lote_id: int = None, raca: str = None,
+    ordenar: str = None, direcao: str = "asc",
+    pagina: int = 1, tamanho: int = 20,
+):
+    sincronizar_status_reprodutivo(conectar)
+
+    filtros = {"busca": busca, "status": status, "sexo": sexo, "lote_id": lote_id, "raca": raca}
+    where_sql, order_sql, limit_sql, params, params_sem_pag = montar_filtro(
+        CONFIG_ANIMAIS, filtros, ordenar, direcao, pagina, tamanho
+    )
+
+    itens = consultar(f"""
+        SELECT a.id, a.brinco, a.nome, a.tipo, a.sexo, a.raca,
+               a.peso_atual, a.data_nascimento, a.status,
+               a.origem, a.observacoes, a.parceria,
+               l.nome AS lote
+        FROM animais a
+        LEFT JOIN lote l ON l.id = a.lote_id
+        {where_sql} {order_sql} {limit_sql}
+    """, params)
+
+    total = consultar(f"""
+        SELECT COUNT(*) AS n FROM animais a
+        LEFT JOIN lote l ON l.id = a.lote_id
+        {where_sql}
+    """, params_sem_pag)[0]["n"]
+
+    return {"itens": itens, "total": total, "pagina": pagina, "tamanho": tamanho}
 
 
 @app.post("/cadastrarAnimal", status_code=201)

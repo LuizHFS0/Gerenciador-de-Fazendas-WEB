@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastrar animal</title>
+  <link rel="stylesheet" href="../../../estilo/style.css">
+  <link rel="stylesheet" href="../../../estilo/sidebar.css">
+  <script>window.FW_SIDEBAR_BASE = "../../../";</script>
+  <style>
+    [hidden] { display: none !important; }
+    .linha-grupo { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+    .linha-grupo .g-qtd { width: 90px; }
+    .linha-grupo .g-raca { flex: 1; min-width: 120px; }
+    .linha-grupo .sep { color: #6a7468; font-weight: 700; }
+    .pc-bloco { margin-top: 12px; }
+    .pc-bloco > legend, .pc-titulo { font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+    #tabelaPesos { width: 100%; }
+    #pesosScroll { max-height: 50vh; overflow: auto; }
+    #blocoIndividual .grade {
+      grid-template-columns: repeat(auto-fit, minmax(170px,1fr));
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar__fundo" id="sidebarFundo"></div>
+
+    <div class="app-conteudo">
+      <header class="topo-mobile">
+        <button type="button" class="btn-abrir-menu" id="btnAbrirMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <div class="marca">Gerenciador de Fazendas</div>
+      </header>
+
+      <main>
+        <h1 id="tituloCadastro">Cadastrar animal</h1>
+        <p class="sub">Cadastre um animal individual ou um lote inteiro (em parceria ou comum).</p>
+
+        <form id="formCadastro" class="preenche-tela" novalidate>
+          <div class="rola-aqui">
+          <section class="secao">
+            <div class="secao-topo"><h2>Tipo de cadastro</h2></div>
+            <div class="campo largo">
+              <label for="tipoCadastro">Tipo de cadastro</label>
+              <select id="tipoCadastro">
+                <option value="individual">Animal individual</option>
+                <option value="parceria">Lote em parceria</option>
+                <option value="comum">Lote comum</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="secao" id="blocoIndividual">
+            <div class="secao-topo"><h2>Dados do animal</h2></div>
+            <div class="grade">
+              <div class="campo">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome">
+              </div>
+              <div class="campo">
+                <label for="brinco">Brinco</label>
+                <input type="text" id="brinco">
+              </div>
+              <div class="campo">
+                <label for="peso">Peso (kg)</label>
+                <input type="number" id="peso" min="0" step="0.1">
+              </div>
+              <div class="campo">
+                <label for="raca">Raça</label>
+                <input type="text" id="raca">
+              </div>
+              <div class="campo">
+                <label for="origem">Origem</label>
+                <input type="text" id="origem">
+              </div>
+              <div class="campo">
+                <label for="nascimento">Data de nascimento</label>
+                <input type="date" id="nascimento">
+              </div>
+              <div class="campo">
+                <label for="lote">Lote</label>
+                <select id="lote"></select>
+              </div>
+              <div class="campo">
+                <label for="status">Status</label>
+                <select id="status">
+                  <option>Ativo</option>
+                  <option>Tratamento</option>
+                  <option>Seca</option>
+                  <option>Prenha</option>
+                  <option>Abate</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="sexo">Sexo</label>
+                <select id="sexo">
+                  <option>Macho</option>
+                  <option>Fêmea</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="tipo">Tipo</label>
+                <select id="tipo">
+                  <option>Corte</option>
+                  <option>Leite</option>
+                  <option>Exposição</option>
+                </select>
+              </div>
+              <div class="campo largo">
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" rows="3"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="secao" id="blocoParceria" hidden>
+            <div class="secao-topo"><h2>Dados do lote</h2></div>
+            <div class="grade">
+              <div class="campo"><label for="pLoteNome">Nome do lote</label><input type="text" id="pLoteNome"></div>
+              <div class="campo"><label for="pTamanho">Tamanho (ha)</label><input type="number" id="pTamanho" min="0" step="0.01"></div>
+              <div class="campo"><label for="pLocalizacao">Localização</label><input type="text" id="pLocalizacao"></div>
+              <div class="campo"><label for="pDescricao">Descrição</label><input type="text" id="pDescricao"></div>
+              <div class="campo largo" id="campoParceiro">
+                <label for="pParceiro">Fazendeiro parceiro (participação no lucro)</label>
+                <input type="text" id="pParceiro" list="listaParceiros" autocomplete="off">
+                <datalist id="listaParceiros"></datalist>
+              </div>
+            </div>
+            <fieldset class="pc-bloco" style="border:0;padding:0">
+              <legend>Animais do lote (quantidade | raça | sexo)</legend>
+              <div id="gruposParceria"></div>
+              <button type="button" class="secundario" id="btnMaisGrupo" aria-label="Adicionar outro grupo">+</button>
+            </fieldset>
+            <label class="pc-bloco" style="display:block"><input type="checkbox" id="pPesoIndividual"> Informar o peso de cada animal depois de salvar</label>
+            <div class="grade pc-bloco">
+              <div class="campo" id="campoPrevisto"><label for="pDataPrevista">Data prevista de saída</label><input type="date" id="pDataPrevista"></div>
+              <div class="campo largo"><label for="pObs">Observações</label><textarea id="pObs" rows="3"></textarea></div>
+            </div>
+            <div id="blocoAutorizacao" class="pc-bloco" hidden>
+              <label for="pSenha">Senha de confirmação do gerente</label>
+              <input type="password" id="pSenha" autocomplete="off">
+            </div>
+          </section>
+
+          <p class="erro" id="erroCadastro" role="alert" hidden></p>
+          <div class="rodape-modal">
+            <button type="button" class="secundario" id="btnCancelarCadastro">Cancelar</button>
+            <button type="submit">Salvar</button>
+          </div>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <div class="usuario">
+    <span class="avatar" aria-hidden="true"></span>
+    <span></span>
+  </div>
+
+  <!-- Peso de entrada: só aparece se marcar "Informar o peso de cada animal depois de salvar" -->
+  <dialog id="modalPesosParceria">
+    <h2>Peso de entrada</h2>
+    <p class="dica">Preencha só os que quiser (kg). Os vazios ficam sem peso.</p>
+    <div id="pesosScroll"><table id="tabelaPesos"><thead><tr><th>Animal</th><th>Brinco</th><th>Peso (kg)</th></tr></thead><tbody id="corpoPesos"></tbody></table></div>
+    <p class="erro" id="erroPesos" role="alert" hidden></p>
+    <div class="rodape-modal">
+      <button type="button" class="secundario" id="pularPesos">Pular</button>
+      <button type="button" id="salvarPesos">Salvar pesos</button>
+    </div>
+  </dialog>
+
+  <script src="../../../scripts/sessao.js"></script>
+  <script src="../../../scripts/config-fazenda.js"></script>
+  <script src="../../../scripts/sidebar.js"></script>
+  <script src="../../../scripts/acoes/cadastrar-animal.js"></script>
+</body>
+</html>

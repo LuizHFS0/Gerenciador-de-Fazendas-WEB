@@ -5,70 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gerenciador de Animais</title>
   <link rel="stylesheet" href="../estilo/style.css">
-  <style>
-    /* Botão de destaque: Produção de leite */
-    .btn-leite {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-left: auto;
-      padding: 10px 22px;
-      border-radius: 6px;
-      border-bottom: 3px solid var(--terra, #8a5a2b);
-      background: var(--dourado, #d9b25f);
-      color: var(--campo-escuro, #213520);
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .btn-leite svg { width: 18px; height: 18px; flex: none; }
-    .btn-leite:hover { background: #c9a04c; }
-    .btn-leite:focus-visible { outline: 2px solid var(--campo, #2f4a2b); outline-offset: 2px; }
-    @media (max-width: 560px) { .btn-leite { margin-left: 0; } }
-  </style>
+  <link rel="stylesheet" href="../estilo/sidebar.css">
+  <script>window.FW_SIDEBAR_BASE = "../";</script>
 </head>
 <body>
 
-  <header class="topo">
-    <div class="marca">Gerenciador de Fazendas</div>
-    <nav aria-label="Navegação principal" style="display:contents">
-      <ul class="menu">
-        <li><a href="../dashboard.html">Menu principal</a></li>
-        <li><a href="#" class="ativo" aria-current="page">Animais</a></li>
-        <li><a href="maquinas.html">Máquinas</a></li>
-        <li><a href="estoque.html">Estoque</a></li>
-        <li><a href="funcionarios.html">Funcionários</a></li>
-        <li><a href="fazenda.html">Fazenda</a></li>
-        <li><a href="utilitarios.html">Utilitários</a></li>
-      </ul>
-    </nav>
-    <div class="usuario">
-      <span class="avatar" aria-hidden="true">L</span>
-      <span>Luiz</span>
-    </div>
-  </header>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar__fundo" id="sidebarFundo"></div>
+
+    <div class="app-conteudo">
+      <header class="topo-mobile">
+        <button type="button" class="btn-abrir-menu" id="btnAbrirMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <div class="marca">Gerenciador de Fazendas</div>
+      </header>
 
   <main>
     <h1>Gerenciador de Animais</h1>
     <p class="sub">Cadastre, pesquise e consulte os animais da fazenda.</p>
 
-    <div class="barra-acoes">
-      <div class="campo-busca">
-        <label for="busca">Pesquisar:</label>
-        <input type="text" id="busca">
-      </div>
-      <div class="botoes">
-        <button type="button" id="btnPesquisar">Pesquisar</button>
-        <button type="button" id="btnCadastrar">Cadastrar</button>
-        <button type="button" id="btnInformacoes">Informações</button>
-        <button type="button" id="btnBaixa" data-acao="baixa">Baixa</button>
-      </div>
-      <a class="btn-leite" href="leite.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3c3.5 4.2 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 8.5 7.2 12 3z"/>
-        </svg>
-        Produção de leite
-      </a>
-    </div>
+    <div id="alertaParceria" hidden></div>
+
+    <div class="campo-busca">
+  <label for="busca">Pesquisar:</label>
+  <div class="campo-busca__linha">
+    <input type="text" id="busca">
+    <button type="button" id="btnPesquisar">Pesquisar</button>
+  </div>
+</div>
+
+    <p class="dica" style="margin-bottom:12px">Dê dois cliques em um animal para ver as informações dele.</p>
 
     <div class="tabela-area">
       <table id="tabela">
@@ -89,127 +55,18 @@
       </table>
     </div>
   </main>
-
-  <!-- Modal: Cadastrar -->
-  <dialog id="modalCadastro">
-    <form id="formCadastro" method="dialog" novalidate>
-      <h2>Cadastrar animal</h2>
-
-      <div class="grade">
-        <div class="campo">
-          <label for="nome">Nome</label>
-          <input type="text" id="nome" required>
-        </div>
-        <div class="campo">
-          <label for="brinco">Brinco</label>
-          <input type="text" id="brinco" required>
-        </div>
-        <div class="campo">
-          <label for="peso">Peso (kg)</label>
-          <input type="number" id="peso" min="0" step="0.1">
-        </div>
-        <div class="campo">
-          <label for="raca">Raça</label>
-          <input type="text" id="raca">
-        </div>
-        <div class="campo">
-          <label for="origem">Origem</label>
-          <input type="text" id="origem">
-        </div>
-        <div class="campo">
-          <label for="nascimento">Data de nascimento</label>
-          <input type="date" id="nascimento">
-        </div>
-        <div class="campo">
-          <label for="lote">Lote</label>
-          <select id="lote"></select>
-        </div>
-        <div class="campo">
-          <label for="status">Status</label>
-          <select id="status">
-            <option>Ativo</option>
-            <option>Tratamento</option>
-            <option>Seca</option>
-            <option>Prenha</option>
-            <option>Abate</option>
-          </select>
-        </div>
-        <div class="campo">
-          <label for="sexo">Sexo</label>
-          <select id="sexo">
-            <option>Macho</option>
-            <option>Fêmea</option>
-          </select>
-        </div>
-        <div class="campo">
-          <label for="tipo">Tipo</label>
-          <select id="tipo">
-            <option>Corte</option>
-            <option>Leite</option>
-            <option>Exposição</option>
-          </select>
-        </div>
-        <div class="campo largo">
-          <label for="observacoes">Observações</label>
-          <textarea id="observacoes" rows="3"></textarea>
-        </div>
-      </div>
-
-      <p class="erro" id="erroCadastro" role="alert" hidden></p>
-
-      <div class="rodape-modal">
-        <button type="button" class="secundario" id="cancelarCadastro">Cancelar</button>
-        <button type="submit">Salvar</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- Modal: Informações -->
-  <dialog id="modalInfo">
-    <h2>Informações do animal</h2>
-    <dl id="listaInfo"></dl>
-    <div class="rodape-modal">
-      <button type="button" data-fechar="modalInfo">Fechar</button>
     </div>
-  </dialog>
+  </div>
 
-  <!-- Modal: Erro -->
-  <dialog id="modalErro">
-    <h2>Nenhum animal selecionado</h2>
-    <p>Clique em uma linha da tabela para selecionar o animal e tente de novo.</p>
-    <div class="rodape-modal">
-      <button type="button" data-fechar="modalErro">Entendi</button>
-    </div>
-  </dialog>
-  <!-- Modal: Baixa do animal -->
-  <dialog id="modalBaixa">
-    <form id="formBaixa" novalidate>
-      <h2>Baixa do animal</h2>
-      <p id="textoBaixa"></p>
-      <fieldset class="campo largo" style="border:0;padding:0;margin-top:12px">
-        <legend style="font-weight:700;font-size:.9rem;margin-bottom:6px">Motivo</legend>
-        <div class="opcoes-baixa">
-          <label><input type="radio" name="motivoBaixa" value="Venda"> Venda</label>
-          <label><input type="radio" name="motivoBaixa" value="Abate"> Abate</label>
-          <label><input type="radio" name="motivoBaixa" value="Morte"> Morte</label>
-        </div>
-      </fieldset>
-      <div class="grade" style="margin-top:12px">
-        <div class="campo"><label for="dataBaixa">Data da baixa</label><input type="date" id="dataBaixa" required></div>
-        <div class="campo largo"><label for="obsBaixa">Observações</label><textarea id="obsBaixa" rows="3" maxlength="500"></textarea></div>
-      </div>
-      <p class="dica">O animal sai das listas, mas o registro da baixa fica guardado.</p>
-      <p class="erro" id="erroBaixa" role="alert" hidden></p>
-      <div class="rodape-modal">
-        <button type="button" class="secundario" data-fechar="modalBaixa">Cancelar</button>
-        <button type="submit" class="perigo" id="confirmarBaixa">Registrar baixa</button>
-      </div>
-    </form>
-  </dialog>
+  <div class="usuario">
+    <span class="avatar" aria-hidden="true">L</span>
+    <span>Luiz</span>
+  </div>
 
   <script src="../scripts/sessao.js"></script>
   <script src="../scripts/config-fazenda.js"></script>
+  <script src="../scripts/sidebar.js"></script>
   <script src="../scripts/animais.js"></script>
-  <script src="../scripts/parceria.js"></script>
+  <script src="../scripts/alertas-parceria.js"></script>
 </body>
 </html>
