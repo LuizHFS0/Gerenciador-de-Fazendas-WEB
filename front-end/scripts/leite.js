@@ -292,11 +292,31 @@ $("okSucesso").addEventListener("click", () => {
 const erroHistorico = $("erroHistorico");
 
 function filtrosHistorico() {
-  return new URLSearchParams({
+  const data = $("dataHistorica").value;
+  const filtros = {
     lote: $("loteHistorico").value,
-    dias: $("periodoHistorico").value,
     ordem: $("ordemHistorico").value
-  });
+  };
+  // com uma data específica escolhida, o período em dias não faz sentido (e o back-end o ignora)
+  if (data) filtros.data = data;
+  else filtros.dias = $("periodoHistorico").value;
+  return new URLSearchParams(filtros);
+}
+
+async function carregarDatasHistorico() {
+  const select = $("dataHistorica");
+  const selecionado = select.value;
+  try {
+    const dados = await api(`/datasProducaoLeite?lote=${encodeURIComponent($("loteHistorico").value)}`);
+    select.innerHTML = "";
+    select.add(new Option("Todas as datas", ""));
+    dados.datas.forEach(d => select.add(new Option(formatarData(d), d)));
+    // mantém a data escolhida se ela ainda existir pra esse lote; senão volta pra "Todas as datas"
+    if ([...select.options].some(o => o.value === selecionado)) select.value = selecionado;
+  } catch (erro) {
+    console.error(erro);
+  }
+  $("periodoHistorico").disabled = select.value !== "";
 }
 
 function desenharHistorico(vacas) {
@@ -335,7 +355,17 @@ async function carregarHistorico() {
   }
 }
 
-["loteHistorico", "periodoHistorico", "ordemHistorico"].forEach(id => $(id).addEventListener("change", carregarHistorico));
+["periodoHistorico", "ordemHistorico"].forEach(id => $(id).addEventListener("change", carregarHistorico));
+
+$("loteHistorico").addEventListener("change", async () => {
+  await carregarDatasHistorico();   // as datas disponíveis mudam de lote pra lote
+  carregarHistorico();
+});
+
+$("dataHistorica").addEventListener("change", () => {
+  $("periodoHistorico").disabled = $("dataHistorica").value !== "";
+  carregarHistorico();
+});
 
 $("btnPdfHistorico").addEventListener("click", async () => {
   const botao = $("btnPdfHistorico");
@@ -360,6 +390,7 @@ $("btnPdfHistorico").addEventListener("click", async () => {
   try {
     await carregarLotes($("lote"), "Selecione o lote");
     await carregarLotes($("loteHistorico"), "Todos os lotes");
+    await carregarDatasHistorico();
   } catch (erro) {
     mostrarMensagem(erroInicio, erro.message);
   }

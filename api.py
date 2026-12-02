@@ -913,8 +913,23 @@ def _vacas_aptas(lote_id):
                            AND COALESCE(a.status, '') <> 'Seca'""", (lote_id,))
 
 
-def _resumo_leite(dias, lote=""):
-    params = [f"-{dias - 1} day"]
+def _validar_data_opcional(data):
+    """Valida uma data opcional vinda de querystring (string "" = sem filtro de data exata)."""
+    if not data:
+        return ""
+    d = _data_valida(data)
+    if d > date.today():
+        raise HTTPException(status_code=400, detail="A data não pode ser futura.")
+    return d.isoformat()
+
+
+def _resumo_leite(dias, lote="", data=""):
+    if data:
+        condicao_data = "p.data_producao = ?"
+        params = [data]
+    else:
+        condicao_data = "p.data_producao BETWEEN date('now', 'localtime', ?) AND date('now', 'localtime')"
+        params = [f"-{dias - 1} day"]
     filtro = ""
     if lote:
         filtro = "AND l.nome = ?"
@@ -927,13 +942,18 @@ def _resumo_leite(dias, lote=""):
         JOIN animais a ON a.id = p.animal_id
         LEFT JOIN lote l ON l.id = a.lote_id
         WHERE a.ativo = 1
-          AND p.data_producao BETWEEN date('now', 'localtime', ?) AND date('now', 'localtime')
+          AND {condicao_data}
           {filtro}""", params)[0]
 
 
-def _producao_por_vaca(lote, dias, ordem):
-    _validar_dias(dias)
-    params = [f"-{dias - 1} day"]
+def _producao_por_vaca(lote, dias, ordem, data=""):
+    if data:
+        condicao_data = "p.data_producao = ?"
+        params = [data]
+    else:
+        _validar_dias(dias)
+        condicao_data = "p.data_producao BETWEEN date('now', 'localtime', ?) AND date('now', 'localtime')"
+        params = [f"-{dias - 1} day"]
     filtro = ""
     if lote:
         filtro = "AND l.nome = ?"
@@ -948,7 +968,7 @@ def _producao_por_vaca(lote, dias, ordem):
         LEFT JOIN lote l ON l.id = a.lote_id
         LEFT JOIN producao_leite p
                ON p.animal_id = a.id
-              AND p.data_producao BETWEEN date('now', 'localtime', ?) AND date('now', 'localtime')
+              AND {condicao_data}
         WHERE {_VACAS_LEITE} {filtro}
         GROUP BY a.id""", params)
 
@@ -1079,8 +1099,27 @@ def registrar_producao_leite(d: dict):
 
 # ---------- Leite: tabela ----------
 @app.get("/consultarProducaoLeite")
-def consultar_producao_leite(lote: str = "", dias: int = 30, ordem: str = "alfabetica"):
-    return {"vacas": _producao_por_vaca(lote, dias, ordem)}
+def consultar_producao_leite(lote: str = "", dias: int = 30, ordem: str = "alfabetica", data: str = ""):
+    data_iso = _validar_data_opcional(data)
+    return {"vacas": _producao_por_vaca(lote, dias, ordem, data_iso)}
+
+
+# ---------- Leite: datas com lançamento (para o filtro por data específica) ----------
+@app.get("/datasProducaoLeite")
+def datas_producao_leite(lote: str = ""):
+    filtro = ""
+    params = []
+    if lote:
+        filtro = "AND l.nome = ?"
+        params.append(lote)
+    linhas = consultar(f"""
+        SELECT DISTINCT p.data_producao AS data
+        FROM producao_leite p
+        JOIN animais a ON a.id = p.animal_id
+        LEFT JOIN lote l ON l.id = a.lote_id
+        WHERE a.ativo = 1 {filtro}
+        ORDER BY p.data_producao DESC""", params)
+    return {"datas": [r["data"] for r in linhas]}
 
 
 # ---------- Leite: histórico de uma vaca (seção na página do animal) ----------
@@ -1118,7 +1157,7 @@ def producao_leite_animal(animal_id: int, dias: int = 30):
 
 # ---------- Leite: relatório em PDF ----------
 @app.get("/relatorioLeite")
-def relatorio_leite(lote: str = "", dias: int = 30, ordem: str = "maior"):
+def relatorio_leite(lote: str = "", dias: int = 30, ordem: str = "maior", data: str = ""):
     try:
         from reportlab.lib import colors
         from reportlab.lib.pagesizes import A4
@@ -1129,15 +1168,19 @@ def relatorio_leite(lote: str = "", dias: int = 30, ordem: str = "maior"):
         raise HTTPException(status_code=500,
                             detail="Instale a biblioteca reportlab (pip install reportlab) para gerar o PDF.")
 
-    vacas = _producao_por_vaca(lote, dias, ordem)
-    resumo = _resumo_leite(dias, lote)
+    data_iso = _validar_data_opcional(data)
+    vacas = _producao_por_vaca(lote, dias, ordem, data_iso)
+    resumo = _resumo_leite(dias, lote, data_iso)
     media = resumo["litros"] / resumo["dias_medidos"] if resumo["dias_medidos"] else 0
     ranking = sorted((v for v in vacas if v["total"] > 0),
                      key=lambda v: (-v["total"], _chave_alfabetica(v["nome"])))[:5]
 
-    hoje = date.today()
-    inicio = hoje - timedelta(days=dias - 1)
-    periodo = f"hoje ({_br(hoje)})" if dias == 1 else f"{_br(inicio)} a {_br(hoje)} ({dias} dias)"
+    if data_iso:
+        periodo = f"dia {_br(date.fromisoformat(data_iso))}"
+    else:
+        hoje = date.today()
+        inicio = hoje - timedelta(days=dias - 1)
+        periodo = f"hoje ({_br(hoje)})" if dias == 1 else f"{_br(inicio)} a {_br(hoje)} ({dias} dias)"
     escopo = f"lote {_escapar(lote)}" if lote else "todos os lotes"
 
     verde = colors.HexColor("#2f4a2b")

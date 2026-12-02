@@ -54,7 +54,8 @@ POLITICA = [
     _regra("GET", r"^/(dashboard|movimentacoesDashboard|obterLogsEstoque|consultarAnimais|consultarAnimal/\d+|pesagens/\d+|vacinas/\d+"
                   r"|consultarLotes|consultarMaquinas|consultarMaquina/\d+|manutencoes/\d+|consultarEstoque"
                   r"|consultarItem/\d+|movimentacoes/\d+|alertas|gerenciarLotes|dashboardLeite|vacasDoLote/[^/]+"
-                  r"|consultarProducaoLeite|relatorioLeite|producaoLeiteAnimal/\d+|parceiros|lotesParceria|alertasParceria)$", "funcionario"),
+                  r"|consultarProducaoLeite|relatorioLeite|producaoLeiteAnimal/\d+|datasProducaoLeite"
+                  r"|parceiros|lotesParceria|alertasParceria)$", "funcionario"),
     # lote em parceria: a regra "Funcionário só com a senha do gerente" é aplicada dentro da rota
     _regra("POST", r"^/(cadastrarAnimal|cadastrarMaquina|cadastrarItem|cadastrarLote|registrarProducaoLeite"
                    r"|pesagens/\d+|vacinas/\d+|manutencoes/\d+|movimentacoes/\d+"
