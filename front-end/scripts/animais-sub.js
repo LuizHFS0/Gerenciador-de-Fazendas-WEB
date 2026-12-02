@@ -85,6 +85,25 @@ async function carregarAnimal() {
     $("dadosAnimal").append(dt, dd);
   });
   $("btnBezerros").hidden = animal.sexo !== "Fêmea";     // só vaca tem módulo de bezerros
+
+  const ehVacaLeite = animal.sexo === "Fêmea" && animal.tipo === "Leite";
+  $("secLeite").hidden = !ehVacaLeite;
+  if (ehVacaLeite) carregarLeite();
+}
+
+async function carregarLeite() {
+  try {
+    const dados = await api(`/producaoLeiteAnimal/${id}?dias=30`);
+    const dias = dados.registros.length;
+    $("leiteTotalMes").textContent = `${dados.total_periodo.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L`;
+    const media = dias ? dados.total_periodo / dias : 0;
+    $("leiteMediaDia").textContent = `${media.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L`;
+    preencherTabela($("corpoLeite"),
+      dados.registros.map(r => [formatarData(r.data_producao),
+        `${r.manha.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L`,
+        `${r.tarde.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L`,
+        `${r.total.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L`]), 4);
+  } catch (erro) { console.error(erro); }
 }
 
 async function carregarPesagens() {
@@ -315,6 +334,9 @@ $("formDispensa").addEventListener("submit", async e => {
 });
 
 $("btnBezerros").addEventListener("click", () => { location.href = `bezerros.html?id=${id}`; });
+$("btnLancarLeite").addEventListener("click", () => {
+  location.href = `leite.html?lote=${encodeURIComponent(animal.lote || "")}#lancar`;
+});
 
 carregarAnimal();
 carregarPesagens();

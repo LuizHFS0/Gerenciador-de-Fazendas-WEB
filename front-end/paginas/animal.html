@@ -20,7 +20,7 @@
         <div class="marca">Gerenciador de Fazendas</div>
       </header>
 
-  <main>
+  <main class="pagina-rolavel">
     <a class="voltar" href="animais.html">Voltar para animais</a>
     <h1 id="tituloAnimal">Carregando...</h1>
     <p class="sub" id="subAnimal"></p>
@@ -35,6 +35,21 @@
         </div>
       </div>
       <dl id="dadosAnimal"></dl>
+    </section>
+
+    <section class="secao" id="secLeite" hidden>
+      <div class="secao-topo">
+        <h2>Produção de leite</h2>
+        <button type="button" id="btnLancarLeite">Lançar leite</button>
+      </div>
+      <div class="resumo" style="margin-bottom:16px">
+        <div class="indicador"><strong id="leiteTotalMes">—</strong><span>Litros no mês</span></div>
+        <div class="indicador"><strong id="leiteMediaDia">—</strong><span>Média diária</span></div>
+      </div>
+      <div class="tabela-area alta"><table>
+        <thead><tr><th>Data</th><th>Manhã</th><th>Tarde</th><th>Total</th></tr></thead>
+        <tbody id="corpoLeite"></tbody>
+      </table></div>
     </section>
 
     <section class="secao">

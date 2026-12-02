@@ -56,7 +56,7 @@
   .fw-av.grande{width:72px;height:72px;font-size:1.8rem}
   .fw-seta{width:10px;height:10px;flex:none;transition:transform .15s}
   .fw-usuario[aria-expanded="true"] .fw-seta{transform:rotate(180deg)}
-  .fw-painel{position:absolute;right:0;top:calc(100% + 10px);width:min(320px,calc(100vw - 24px));background:#fff;color:#26302a;border:1px solid #dcd8c8;border-radius:10px;box-shadow:0 12px 32px rgba(33,53,32,.28);padding:18px;z-index:60;white-space:normal;text-align:left;font-size:.95rem;line-height:1.4}
+  .fw-painel{position:fixed;width:min(320px,calc(100vw - 24px));background:#fff;color:#26302a;border:1px solid #dcd8c8;border-radius:10px;box-shadow:0 12px 32px rgba(33,53,32,.28);padding:18px;z-index:160;white-space:normal;text-align:left;font-size:.95rem;line-height:1.4}
   .fw-painel[hidden],.fw-previa[hidden],.fw-msg[hidden]{display:none}
   .fw-cab{display:flex;gap:14px;align-items:center;margin-bottom:12px}
   .fw-nome{font-weight:700;font-size:1.05rem;overflow-wrap:anywhere}
@@ -94,6 +94,10 @@
     if (classe) e.className = classe;
     if (texto !== undefined) e.textContent = texto;
     return e;
+  }
+
+  function primeiroNome(nome) {
+    return (nome || "").trim().split(/\s+/)[0] || nome;
   }
 
   function corDoNome(nome) {
@@ -161,7 +165,7 @@
     botao.setAttribute("aria-expanded", "false");
     botao.setAttribute("aria-label", `Menu do usuário ${perfil.nome}`);
     botao.appendChild(criarAvatar(false));
-    botao.appendChild(el("span", "", perfil.nome));
+    botao.appendChild(el("span", "", primeiroNome(perfil.nome)));
     botao.insertAdjacentHTML("beforeend", '<svg class="fw-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
 
     painel = el("div", "fw-painel");
@@ -224,12 +228,42 @@
     return [...painel.querySelectorAll("button:not([hidden]):not([disabled])")].filter(b => !b.closest("[hidden]"));
   }
 
+  function posicionarPainel() {
+    const margem = 12;
+    // no celular a sidebar vira um painel sobreposto (fora da tela quando fechada);
+    // aí o painel de conta volta a usar o layout cheio definido no CSS (sem posição por JS)
+    if (window.matchMedia("(max-width: 860px)").matches) {
+      painel.style.left = "";
+      painel.style.top = "";
+      return;
+    }
+
+    const retBotao = botao.getBoundingClientRect();
+    const sidebarEl = botao.closest(".sidebar");
+    const largura = painel.offsetWidth || 320;
+    const altura = painel.offsetHeight || 320;
+
+    // horizontal: logo depois da borda direita da sidebar (ao lado dela, não por cima)
+    let esquerda = sidebarEl ? sidebarEl.getBoundingClientRect().right + margem : retBotao.right - largura;
+    esquerda = Math.min(esquerda, window.innerWidth - largura - margem);
+    esquerda = Math.max(margem, esquerda);
+
+    // vertical: alinhado com o botão, sem deixar o painel passar do rodapé da tela
+    let topo = Math.min(retBotao.top, window.innerHeight - altura - margem);
+    topo = Math.max(margem, topo);
+
+    painel.style.left = `${esquerda}px`;
+    painel.style.top = `${topo}px`;
+  }
+
   function abrir() {
     aviso("");
     painel.hidden = false;
+    posicionarPainel();
     botao.setAttribute("aria-expanded", "true");
     const lista = focaveis();
     if (lista.length) lista[0].focus();
+    window.addEventListener("resize", posicionarPainel);
   }
 
   function fechar(devolverFoco = true) {
@@ -237,6 +271,7 @@
     painel.hidden = true;
     botao.setAttribute("aria-expanded", "false");
     if (devolverFoco) botao.focus();
+    window.removeEventListener("resize", posicionarPainel);
   }
 
   function teclado(e) {

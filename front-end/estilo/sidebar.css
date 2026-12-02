@@ -5,6 +5,7 @@
 
 .app-shell {
   display: flex;
+  height: 100vh;
   min-height: 100vh;
   align-items: stretch;
 }
@@ -129,8 +130,10 @@
 .app-conteudo {
   flex: 1;
   min-width: 0;
+  height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 /* barra de topo só visível no celular (traz o botão de abrir o menu) */

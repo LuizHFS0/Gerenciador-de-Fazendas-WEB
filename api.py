@@ -1083,6 +1083,39 @@ def consultar_producao_leite(lote: str = "", dias: int = 30, ordem: str = "alfab
     return {"vacas": _producao_por_vaca(lote, dias, ordem)}
 
 
+# ---------- Leite: histórico de uma vaca (seção na página do animal) ----------
+@app.get("/producaoLeiteAnimal/{animal_id}")
+def producao_leite_animal(animal_id: int, dias: int = 30):
+    _validar_dias(dias)
+    animal = consultar("SELECT id, nome, sexo, tipo FROM animais WHERE id = ? AND ativo = 1", (animal_id,))
+    if not animal:
+        raise HTTPException(status_code=404, detail="Animal não encontrado.")
+    animal = animal[0]
+    eh_vaca_leite = (animal["sexo"] or "").upper().startswith("F") and (animal["tipo"] or "").lower() == "leite"
+
+    registros = consultar("""
+        SELECT data_producao,
+               COALESCE(SUM(CASE WHEN turno = ? THEN litros END), 0) AS manha,
+               COALESCE(SUM(CASE WHEN turno = ? THEN litros END), 0) AS tarde
+        FROM producao_leite
+        WHERE animal_id = ?
+          AND data_producao BETWEEN date('now', 'localtime', ?) AND date('now', 'localtime')
+        GROUP BY data_producao
+        ORDER BY data_producao DESC
+    """, (TURNO_MANHA, TURNO_TARDE, animal_id, f"-{dias - 1} day"))
+    for r in registros:
+        r["manha"] = round(r["manha"], 2)
+        r["tarde"] = round(r["tarde"], 2)
+        r["total"] = round(r["manha"] + r["tarde"], 2)
+
+    return {
+        "eh_vaca_leite": eh_vaca_leite,
+        "dias": dias,
+        "registros": registros,
+        "total_periodo": round(sum(r["total"] for r in registros), 2),
+    }
+
+
 # ---------- Leite: relatório em PDF ----------
 @app.get("/relatorioLeite")
 def relatorio_leite(lote: str = "", dias: int = 30, ordem: str = "maior"):

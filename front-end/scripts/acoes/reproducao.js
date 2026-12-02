@@ -65,7 +65,7 @@ function desenharTabela() {
       td.textContent = valor;
       tr.appendChild(td);
     });
-    tr.addEventListener("dblclick", () => { window.location.href = `animal.html?id=${b.id}`; });
+    tr.addEventListener("dblclick", () => { window.location.href = '../../animal.html?id=' + b.id; });
     corpoTabela.appendChild(tr);
   });
 }

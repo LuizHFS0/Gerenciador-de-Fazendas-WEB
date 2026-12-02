@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leite</title>
+  <link rel="stylesheet" href="../estilo/style.css">
+  <link rel="stylesheet" href="../estilo/sidebar.css">
+  <script>window.FW_SIDEBAR_BASE = "../";</script>
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar__fundo" id="sidebarFundo"></div>
+
+    <div class="app-conteudo">
+      <header class="topo-mobile">
+        <button type="button" class="btn-abrir-menu" id="btnAbrirMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <div class="marca">Gerenciador de Fazendas</div>
+      </header>
+
+  <main class="pagina-rolavel">
+    <h1>Leite</h1>
+    <p class="sub">Acompanhe, lance e consulte a produção de leite da fazenda.</p>
+
+    <section class="secao" id="resumo">
+      <div class="secao-topo"><h2>Resumo do mês</h2></div>
+      <p class="erro" id="erroResumo" role="alert" hidden></p>
+      <div class="resumo">
+        <div class="indicador"><strong id="indLitrosMes">—</strong><span>Litros no mês</span></div>
+        <div class="indicador"><strong id="indMedia">—</strong><span>Média diária</span></div>
+        <div class="indicador"><strong id="indVacas">—</strong><span>Vacas em produção</span></div>
+      </div>
+      <p class="dica" style="margin:18px 0 8px">Top 5 vacas que mais produziram no mês</p>
+      <div class="tabela-area alta"><table>
+        <thead><tr><th>#</th><th>Vaca</th><th>Brinco</th><th>Lote</th><th>Total</th><th></th></tr></thead>
+        <tbody id="corpoTop"></tbody>
+      </table></div>
+    </section>
+
+    <section class="secao" id="lancar">
+      <div class="secao-topo"><h2>Lançar leite de hoje</h2></div>
+      <p class="erro" id="erroInicio" role="alert" hidden></p>
+      <p class="dica" id="avisoTravado" hidden>Lote confirmado — use "Cancelar" lá embaixo para escolher outro.</p>
+      <form id="formInicio" class="grade">
+        <div class="campo"><label for="data">Data</label><input type="date" id="data" required></div>
+        <div class="campo"><label for="responsavel">Responsável</label><input type="text" id="responsavel" maxlength="80" required></div>
+        <div class="campo largo"><label for="lote">Lote</label><select id="lote" required></select></div>
+        <div class="rodape-modal" style="grid-column:1/-1">
+          <button type="submit" id="btnConfirmaLote">Confirmar lote</button>
+        </div>
+      </form>
+
+      <div id="secaoMedicao" hidden>
+        <h3 id="tituloMedicao" style="margin:22px 0 10px"></h3>
+        <p class="dica" id="foraDaLista" hidden></p>
+        <form id="formMedicao">
+          <div class="tabela-area alta"><table>
+            <thead><tr><th>Vaca</th><th>Manhã (L)</th><th>Tarde (L)</th></tr></thead>
+            <tbody id="corpoVacas"></tbody>
+          </table></div>
+          <p class="dica" id="totalDigitado" style="margin:10px 0"></p>
+          <p class="erro" id="erroMedicao" role="alert" hidden></p>
+          <div class="rodape-modal">
+            <button type="button" class="secundario" id="btnCancelar">Cancelar</button>
+            <button type="submit" id="btnSalvar">Salvar medição</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="secao" id="historico">
+      <div class="secao-topo"><h2>Histórico</h2></div>
+      <p class="erro" id="erroHistorico" role="alert" hidden></p>
+      <div class="barra-acoes">
+        <div class="campo-busca">
+          <label for="loteHistorico">Lote</label>
+          <select id="loteHistorico"></select>
+        </div>
+        <div class="botoes">
+          <select id="periodoHistorico">
+            <option value="7">Últimos 7 dias</option>
+            <option value="30" selected>Últimos 30 dias</option>
+            <option value="90">Últimos 90 dias</option>
+          </select>
+          <select id="ordemHistorico">
+            <option value="alfabetica">Ordem alfabética</option>
+            <option value="maior">Maior produção</option>
+          </select>
+          <button type="button" id="btnPdfHistorico">Baixar PDF</button>
+        </div>
+      </div>
+      <div class="tabela-area alta"><table>
+        <thead><tr><th>Vaca</th><th>Brinco</th><th>Lote</th><th>Status</th><th>Manhã</th><th>Tarde</th><th>Total</th></tr></thead>
+        <tbody id="corpoHistorico"></tbody>
+        <tfoot id="rodapeHistorico"></tfoot>
+      </table></div>
+    </section>
+
+  </main>
+    </div>
+  </div>
+
+  <div class="usuario">
+    <span class="avatar" aria-hidden="true">L</span>
+    <span>Luiz</span>
+  </div>
+
+  <dialog id="modalConfirma">
+    <h2>Confirmar lote</h2>
+    <dl id="confirmaDados"></dl>
+    <p class="dica">Depois de confirmado, o lote fica travado até você cancelar a medição.</p>
+    <p class="erro" role="alert" hidden></p>
+    <div class="rodape-modal">
+      <button type="button" class="secundario" data-fechar="modalConfirma">Cancelar</button>
+      <button type="button" id="okConfirma">Confirmar</button>
+    </div>
+  </dialog>
+
+  <dialog id="modalSucesso">
+    <h2>Medição salva!</h2>
+    <p id="textoSucesso"></p>
+    <div class="rodape-modal">
+      <button type="button" id="okSucesso">OK</button>
+    </div>
+  </dialog>
+
+  <script src="../scripts/sessao.js"></script>
+  <script src="../scripts/config-fazenda.js"></script>
+  <script src="../scripts/sidebar.js"></script>
+  <script src="../scripts/leite-comum.js"></script>
+  <script src="../scripts/leite.js"></script>
+</body>
+</html>
