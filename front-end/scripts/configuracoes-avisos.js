@@ -28,14 +28,21 @@
   function limpar(...elementos) { elementos.forEach(e => { e.hidden = true; }); }
 
   // ---------- quando avisar ----------
+  function aplicarDiagnosticoAtivo() {
+    $("av_diagnostico").disabled = !$("av_diagnostico_ativo").checked;
+  }
+  $("av_diagnostico_ativo").addEventListener("change", aplicarDiagnosticoAtivo);
+
   function preencherAjustes(config) {
     Object.entries(CAMPOS).forEach(([chave, campo]) => { $(campo).value = config[chave]; });
+    $("av_diagnostico_ativo").checked = !!config.diagnostico_ativo;
+    aplicarDiagnosticoAtivo();
   }
 
   $("formAvisos").addEventListener("submit", async e => {
     e.preventDefault();
     limpar($("msgAvisosOk"), $("msgAvisosErro"));
-    const corpo = {};
+    const corpo = { diagnostico_ativo: $("av_diagnostico_ativo").checked };
     Object.entries(CAMPOS).forEach(([chave, campo]) => { corpo[chave] = $(campo).value === "" ? null : Number($(campo).value); });
     $("btnSalvarAvisos").disabled = true;
     try {

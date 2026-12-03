@@ -241,7 +241,7 @@ def instalar_rotas_bezerros(app, consultar, executar, conectar, registrar_log):
         if ciclo["status"] in STATUS_ATIVOS:
             feitos = {e["tipo"] for e in eventos}
             inicio = date.fromisoformat(ciclo["data_cobertura"])
-            if "diagnostico" not in feitos:
+            if cfg.get("diagnostico_ativo", 1) and "diagnostico" not in feitos:
                 linha.append({"tipo": "previsto_diagnostico", "titulo": "Diagnóstico de gestação",
                               "data": (inicio + timedelta(days=cfg["diagnostico_dias"])).isoformat(),
                               "previsto": True, "detalhe": "Previsto", "responsavel": None})
@@ -568,7 +568,7 @@ def instalar_rotas_bezerros(app, consultar, executar, conectar, registrar_log):
         for c in ciclos:
             eventos = {e["tipo"] for e in consultar("SELECT tipo FROM eventos_reprodutivos WHERE ciclo_id = ?", (c["id"],))}
             candidatos = [("parto", "Parto previsto", c["data_prevista_parto"], cfg["aviso_dias_parto"])]
-            if "diagnostico" not in eventos:
+            if cfg.get("diagnostico_ativo", 1) and "diagnostico" not in eventos:
                 diag = date.fromisoformat(c["data_cobertura"]) + timedelta(days=cfg["diagnostico_dias"])
                 candidatos.append(("diagnostico", "Diagnóstico de gestação", diag.isoformat(), None))
             if "secagem" not in eventos:
@@ -660,6 +660,8 @@ def instalar_rotas_bezerros(app, consultar, executar, conectar, registrar_log):
         for chave, (minimo, maximo) in LIMITES_CONFIG.items():
             if chave in d:
                 novos[chave] = _inteiro(d[chave], minimo, maximo, f"O valor deve ficar entre {minimo} e {maximo}.")
+        if "diagnostico_ativo" in d:
+            novos["diagnostico_ativo"] = 1 if d["diagnostico_ativo"] else 0
         atual = {**ler_config(), **novos}
         if atual["aviso_dias_laranja"] >= atual["aviso_dias_amarelo"]:
             raise HTTPException(status_code=400, detail="O aviso laranja precisa ser mais próximo que o amarelo.")

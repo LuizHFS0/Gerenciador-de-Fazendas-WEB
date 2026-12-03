@@ -21,6 +21,7 @@ CONFIG_PADRAO = {
     "aviso_dias_parto": 30,       # o aviso do parto previsto começa N dias antes (amarelo)
     "gestacao_dias": 283,         # duração média da gestação, para calcular o parto previsto
     "diagnostico_dias": 30,       # lembrete do diagnóstico de gestação: N dias depois da cobertura
+    "diagnostico_ativo": 1,       # 0 desliga esse lembrete (continua tudo o resto: parto, secagem...)
     "secagem_dias_antes": 60,     # lembrete da secagem (vacas de leite): N dias antes do parto previsto
 }
 

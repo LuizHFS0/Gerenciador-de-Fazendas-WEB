@@ -61,7 +61,6 @@
     {
       label: "Fazenda",
       itens: [
-        { label: "Informações", href: "paginas/fazenda.html" },
         { label: "Configurações", href: "paginas/configuracoes.html" },
         { label: "Gestão de Lotes", href: "paginas/lotes.html" },
         { label: "Alertas", href: "paginas/alertas.html" }

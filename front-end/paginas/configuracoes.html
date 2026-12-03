@@ -18,9 +18,9 @@
         <button type="button" class="btn-abrir-menu" id="btnAbrirMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
         <div class="marca">Gerenciador de Fazendas</div>
       </header>
-  <main>
+  <main class="pagina-rolavel">
     <h1>Configurações</h1>
-    <p class="sub" id="subConfig">Dados da fazenda, unidades, preferências e avisos num só lugar.</p>
+    <p class="sub" id="subConfig">Dados da fazenda, unidades, preferências e avisos num só lugar. <a href="utilitarios.html">Voltar aos utilitários</a></p>
 
     <div class="abas" role="tablist" aria-label="Módulos de configuração">
       <button type="button" role="tab" id="abaFazenda" aria-selected="true" aria-controls="painelFazenda">Fazenda</button>
@@ -124,7 +124,13 @@
             <div class="campo"><label for="av_laranja">Aviso laranja: faltando até (dias)</label><input type="number" id="av_laranja" min="0" max="30" step="1"></div>
             <div class="campo"><label for="av_parto">Aviso do parto: começar (dias antes)</label><input type="number" id="av_parto" min="1" max="90" step="1"></div>
             <div class="campo"><label for="av_gestacao">Duração da gestação (dias)</label><input type="number" id="av_gestacao" min="200" max="320" step="1"></div>
-            <div class="campo"><label for="av_diagnostico">Lembrar do diagnóstico após a cobertura (dias)</label><input type="number" id="av_diagnostico" min="20" max="120" step="1"></div>
+            <div class="campo">
+              <label for="av_diagnostico">Lembrar do diagnóstico após a cobertura (dias)</label>
+              <input type="number" id="av_diagnostico" min="20" max="120" step="1">
+              <label style="display:flex;align-items:center;gap:6px;font-weight:400;margin-top:6px">
+                <input type="checkbox" id="av_diagnostico_ativo"> Avisar sobre o diagnóstico de gestação
+              </label>
+            </div>
             <div class="campo"><label for="av_secagem">Lembrar da secagem antes do parto (dias)</label><input type="number" id="av_secagem" min="30" max="90" step="1"></div>
           </div>
           <p class="dica">Tarefa vencida aparece sempre em vermelho. A secagem vale só para vacas de leite.</p>
