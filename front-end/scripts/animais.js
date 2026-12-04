@@ -26,12 +26,51 @@ async function carregarAnimais() {
     })));
   } catch (erro) {
     console.error("Falha ao carregar animais:", erro);
+    mostrarErroResumo("Não foi possível carregar o resumo.");
   }
+  atualizarResumo();
   desenharTabela();
 }
 
 const corpoTabela = document.getElementById("corpoTabela");
 const campoBusca = document.getElementById("busca");
+
+// ---------- Resumo ----------
+const indTotalAnimais = document.getElementById("indTotalAnimais");
+const indMachos = document.getElementById("indMachos");
+const indFemeas = document.getElementById("indFemeas");
+const indNovosMes = document.getElementById("indNovosMes");
+const erroResumo = document.getElementById("erroResumo");
+
+function mostrarErroResumo(mensagem) {
+  erroResumo.textContent = mensagem;
+  erroResumo.hidden = false;
+}
+
+function atualizarResumo() {
+  if (animais.length === 0 && erroResumo.hidden === false) return; // mantém o erro visível se já falhou
+
+  const agora = new Date();
+  const mesAtual = agora.getMonth();
+  const anoAtual = agora.getFullYear();
+
+  let machos = 0, femeas = 0, novosNoMes = 0;
+
+  animais.forEach(a => {
+    if (a.sexo === "Macho" || a.sexo === "Macho (Castrado)") machos++;
+    else if (a.sexo === "Fêmea") femeas++;
+
+    if (a.nascimento) {
+      const [ano, mes] = a.nascimento.split("-").map(Number);
+      if (ano === anoAtual && (mes - 1) === mesAtual) novosNoMes++;
+    }
+  });
+
+  indTotalAnimais.textContent = animais.length;
+  indMachos.textContent = machos;
+  indFemeas.textContent = femeas;
+  indNovosMes.textContent = novosNoMes;
+}
 
 function formatarData(iso) {
   if (!iso || typeof iso !== "string") return "-";

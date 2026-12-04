@@ -28,8 +28,8 @@
       label: "Animais",
       itens: [
         { label: "Cadastrar", href: "paginas/acoes/animais/cadastrar-animal.html" },
-        { label: "Informações", href: "paginas/animais.html" },
-        { label: "Leite", href: "paginas/leite.html" },
+        { label: "Informações", href: "paginas/acoes/animais/animais.html" },
+        { label: "Leite", href: "paginas/acoes/animais/leite.html" },
         { label: "Baixa", href: "paginas/acoes/animais/baixa-animal.html" },
         { label: "Reprodução", href: "paginas/acoes/animais/reproducao.html" },
         { label: "Saída de lote", href: "paginas/acoes/animais/saida-lote.html" }
@@ -62,8 +62,7 @@
       label: "Fazenda",
       itens: [
         { label: "Configurações", href: "paginas/configuracoes.html" },
-        { label: "Gestão de Lotes", href: "paginas/lotes.html" },
-        { label: "Alertas", href: "paginas/alertas.html" }
+        { label: "Gestão de Lotes", href: "paginas/acoes/configuracoes/lotes.html" },
       ]
     }
   ];

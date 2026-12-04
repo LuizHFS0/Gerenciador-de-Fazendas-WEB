@@ -65,3 +65,4 @@
 {"t": "2026-12-02 19:19:04", "evento": "login_ok", "fazenda": 2, "usuario_id": 1, "usuario": "Ricardo.Felix", "ip": "127.0.0.1", "detalhe": ""}
 {"t": "2026-12-03 00:41:12", "evento": "login_ok", "fazenda": 2, "usuario_id": 1, "usuario": "Ricardo.Felix", "ip": "127.0.0.1", "detalhe": ""}
 {"t": "2026-12-03 19:56:39", "evento": "login_ok", "fazenda": 2, "usuario_id": 1, "usuario": "Ricardo.Felix", "ip": "127.0.0.1", "detalhe": ""}
+{"t": "2026-12-04 20:09:40", "evento": "login_ok", "fazenda": 2, "usuario_id": 1, "usuario": "Ricardo.Felix", "ip": "127.0.0.1", "detalhe": ""}
