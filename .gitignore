@@ -9,3 +9,4 @@ tests*
 backup*
 *.py.bak*
 *.log
+query.py

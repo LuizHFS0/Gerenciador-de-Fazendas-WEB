@@ -131,6 +131,10 @@ $("formManutencao").addEventListener("submit", async e => {
     carregarManutencoes();
   } catch (erro) { mostrarErro($("modalManutencao"), erro.message); }
 });
+// Botão de baixa
+$("btnDarBaixa").addEventListener("click", () => {
+  window.location.href = `baixa-maquina.html?id=${id}`;
+});
 
 carregarMaquina();
 carregarManutencoes();

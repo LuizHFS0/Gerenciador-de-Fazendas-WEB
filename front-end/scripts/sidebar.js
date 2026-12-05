@@ -38,30 +38,27 @@
     {
       label: "Máquinas",
       itens: [
-        { label: "Cadastrar", href: "paginas/maquinas.html#cadastrar" },
-        { label: "Informações", href: "paginas/maquinas.html#informacoes" },
-        { label: "Baixa", href: "paginas/maquinas.html#baixa" }
+        { label: "Gerenciar", href: "paginas/acoes/maquinas/maquinas.html" },
+        { label: "Baixa", href: "paginas/acoes/maquinas/baixa-maquina.html" }
       ]
     },
     {
       label: "Estoque",
       itens: [
-        { label: "Cadastrar", href: "paginas/estoque.html#cadastrar" },
-        { label: "Informações", href: "paginas/estoque.html#informacoes" },
-        { label: "Baixa", href: "paginas/estoque.html#baixa" }
+        { label: "Cadastrar", href: "paginas/acoes/estoque/cadastrar-item.html" },
+        { label: "Informações", href: "paginas/acoes/estoque/estoque.html" }
       ]
     },
     {
       label: "Funcionários",
       itens: [
-        { label: "Cadastrar", href: "paginas/funcionarios.html#cadastrar" },
-        { label: "Informações", href: "paginas/funcionarios.html#informacoes" }
+        { label: "Gerenciar", href: "paginas/acoes/funcionarios/funcionarios.html" }
       ]
     },
     {
       label: "Fazenda",
       itens: [
-        { label: "Configurações", href: "paginas/configuracoes.html" },
+        { label: "Configurações", href: "paginas/acoes/configuracoes/configuracoes.html" },
         { label: "Gestão de Lotes", href: "paginas/acoes/configuracoes/lotes.html" },
       ]
     }

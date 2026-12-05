@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastrar item</title>
+  <link rel="stylesheet" href="../../../estilo/style.css">
+  <link rel="stylesheet" href="../../../estilo/sidebar.css">
+  <script>window.FW_SIDEBAR_BASE = "../../../";</script>
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar__fundo" id="sidebarFundo"></div>
+
+    <div class="app-conteudo">
+      <header class="topo-mobile">
+        <button type="button" class="btn-abrir-menu" id="btnAbrirMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <div class="marca">Gerenciador de Fazendas</div>
+      </header>
+
+      <main>
+        <a class="voltar" href="estoque.html">Voltar para estoque</a>
+        <h1>Cadastrar item</h1>
+        <p class="sub">Preencha os dados do novo item de estoque.</p>
+
+        <form id="formCadastro" class="secao" novalidate>
+          <div class="grade">
+            <div class="campo"><label for="nome">Nome</label><input type="text" id="nome" required></div>
+            <div class="campo"><label for="categoria">Categoria</label>
+              <input type="text" id="categoria" list="categorias" placeholder="Ex.: Ração">
+              <datalist id="categorias"><option value="Ração"><option value="Medicamento"><option value="Combustível"><option value="Insumo"><option value="Ferramenta"></datalist>
+            </div>
+            <div class="campo"><label for="unidade">Unidade</label><select id="unidade"><option>kg</option><option>g</option><option>L</option><option>mL</option><option>un</option><option>saco</option><option>dose</option><option>caixa</option></select></div>
+            <div class="campo"><label for="quantidade">Quantidade</label><input type="number" id="quantidade" min="0" step="0.001" value="0"></div>
+            <div class="campo"><label for="minimo">Estoque mínimo</label><input type="number" id="minimo" min="0" step="0.001" value="0"></div>
+            <div class="campo"><label for="localizacao">Localização</label><input type="text" id="localizacao"></div>
+            <div class="campo largo"><label for="observacoes">Observações</label><textarea id="observacoes" rows="3"></textarea></div>
+          </div>
+          <p class="erro" id="erroCadastro" role="alert" hidden></p>
+          <div class="rodape-modal">
+            <button type="button" class="secundario" id="btnCancelar">Cancelar</button>
+            <button type="submit">Salvar</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <div class="usuario">
+    <span class="avatar" aria-hidden="true"></span>
+    <span></span>
+  </div>
+
+  <script src="../../../scripts/sessao.js"></script>
+  <script src="../../../scripts/config-fazenda.js"></script>
+  <script src="../../../scripts/sidebar.js"></script>
+  <script src="../../../scripts/acoes/estoque/cadastrar-item.js"></script>
+</body>
+</html>

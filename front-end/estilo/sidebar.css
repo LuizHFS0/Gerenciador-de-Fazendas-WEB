@@ -136,6 +136,13 @@
   overflow: hidden;
 }
 
+.app-conteudo > main {
+  flex: 1;
+  min-height: 0;        /* essencial: sem isso o flex item não encolhe e o overflow não funciona */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;   /* rolagem suave no iOS */
+}
+
 /* barra de topo só visível no celular (traz o botão de abrir o menu) */
 .topo-mobile {
   display: none;

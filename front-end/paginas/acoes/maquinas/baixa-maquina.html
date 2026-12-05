@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baixa de máquina</title>
+  <link rel="stylesheet" href="../../../estilo/style.css">
+  <link rel="stylesheet" href="../../../estilo/sidebar.css">
+  <script>window.FW_SIDEBAR_BASE = "../../../";</script>
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar__fundo" id="sidebarFundo"></div>
+
+    <div class="app-conteudo">
+      <header class="topo-mobile">
+        <button type="button" class="btn-abrir-menu" id="btnAbrirMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <div class="marca">Gerenciador de Fazendas</div>
+      </header>
+
+      <main>
+        <h1>Baixa de máquina</h1>
+        <p class="sub">Venda, sucata ou perda/furto.</p>
+
+        <section class="secao preenche-tela" id="passoEscolha">
+          <div class="secao-topo"><h2>1. Escolha a máquina</h2></div>
+          <div class="campo-busca" style="margin-bottom:12px">
+            <label for="busca">Pesquisar:</label>
+            <div class="campo-busca__linha">
+              <input type="text" id="busca">
+              <button type="button" id="btnPesquisar">Pesquisar</button>
+            </div>
+          </div>
+          <p class="dica">Dê dois cliques numa máquina para continuar.</p>
+          <div class="tabela-area">
+            <table id="tabela">
+              <thead>
+                <tr><th>ID</th><th>Nome</th><th>Tipo</th><th>Status</th></tr>
+              </thead>
+              <tbody id="corpoTabela"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <form id="formBaixa" class="preenche-tela" novalidate hidden>
+          <div class="rola-aqui">
+            <section class="secao">
+              <div class="secao-topo">
+                <h2>2. Dados da baixa</h2>
+                <button type="button" class="secundario" id="btnTrocarMaquina">Trocar máquina</button>
+              </div>
+              <p id="selecionadoTexto" class="dica"></p>
+              <fieldset class="campo largo" style="border:0;padding:0">
+                <legend style="font-weight:700;font-size:.9rem;margin-bottom:6px">Motivo</legend>
+                <div class="opcoes-baixa">
+                  <label><input type="radio" name="motivoBaixa" value="Venda"> Venda</label>
+                  <label><input type="radio" name="motivoBaixa" value="Sucata"> Sucata</label>
+                  <label><input type="radio" name="motivoBaixa" value="Perda ou Furto"> Perda ou Furto</label>
+                </div>
+              </fieldset>
+              <div class="grade" style="margin-top:12px">
+                <div class="campo"><label for="dataBaixa">Data da baixa</label><input type="date" id="dataBaixa" required></div>
+                <div class="campo largo"><label for="obsBaixa">Observações</label><textarea id="obsBaixa" rows="3" maxlength="500"></textarea></div>
+              </div>
+            </section>
+            <p class="erro" id="erroBaixa" role="alert" hidden></p>
+          </div>
+
+          <div class="rodape-modal">
+            <button type="button" class="secundario" id="btnCancelarBaixa">Cancelar</button>
+            <button type="submit" class="perigo" id="confirmarBaixa">Registrar baixa</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <div class="usuario">
+    <span class="avatar" aria-hidden="true"></span>
+    <span></span>
+  </div>
+
+  <script src="../../../scripts/sessao.js"></script>
+  <script src="../../../scripts/config-fazenda.js"></script>
+  <script src="../../../scripts/sidebar.js"></script>
+  <script src="../../../scripts/baixa-maquina.js"></script>
+</body>
+</html>

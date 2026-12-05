@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estoque</title>
+  <link rel="stylesheet" href="../../../estilo/style.css">
+  <link rel="stylesheet" href="../../../estilo/sidebar.css">
+  <script>window.FW_SIDEBAR_BASE = "../../../";</script>
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar__fundo" id="sidebarFundo"></div>
+
+    <div class="app-conteudo">
+      <header class="topo-mobile">
+        <button type="button" class="btn-abrir-menu" id="btnAbrirMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <div class="marca">Gerenciador de Fazendas</div>
+      </header>
+
+      <main>
+        <div class="secao-topo">
+          <div>
+            <h1>Informações do Estoque</h1>
+            <p class="sub">Quantidades em vermelho estão no mínimo ou abaixo.</p>
+          </div>
+          <button type="button" id="btnCadastrar">Cadastrar</button>
+        </div>
+
+        <section class="secao" id="resumo">
+          <div class="secao-topo"><h2>Resumo</h2></div>
+          <p class="erro" id="erroResumo" role="alert" hidden></p>
+          <div class="resumo">
+            <div class="indicador"><strong id="indTotalItens">—</strong><span>Total de itens</span></div>
+            <div class="indicador"><strong id="indAbaixoMinimo">—</strong><span>Abaixo do mínimo</span></div>
+            <div class="indicador"><strong id="indCategorias">—</strong><span>Categorias diferentes</span></div>
+            <div class="indicador"><strong id="indLocalizacoes">—</strong><span>Localizações diferentes</span></div>
+          </div>
+        </section>
+
+        <div class="campo-busca">
+          <label for="busca">Pesquisar:</label>
+          <div class="campo-busca__linha">
+            <input type="text" id="busca">
+            <button type="button" id="btnPesquisar">Pesquisar</button>
+          </div>
+        </div>
+
+        <p class="dica" style="margin-bottom:12px">Dê dois cliques em um item para ver as informações dele.</p>
+
+        <div class="barra-acoes">
+          <div class="botoes">
+          </div>
+        </div>
+
+        <div class="tabela-area">
+          <table>
+            <thead><tr><th>ID</th><th>Nome</th><th>Categoria</th><th>Unidade</th><th>Quantidade</th><th>Estoque mínimo</th><th>Localização</th></tr></thead>
+            <tbody id="corpoTabela"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="usuario">
+    <span class="avatar" aria-hidden="true"></span>
+    <span></span>
+  </div>
+
+  <dialog id="modalErro">
+    <h2>Nenhum item selecionado</h2>
+    <p>Clique em uma linha da tabela para selecionar o item e tente de novo.</p>
+    <div class="rodape-modal"><button type="button" data-fechar="modalErro">Entendi</button></div>
+  </dialog>
+
+  <script src="../../../scripts/sessao.js"></script>
+  <script src="../../../scripts/config-fazenda.js"></script>
+  <script src="../../../scripts/sidebar.js"></script>
+  <script src="../../../scripts/acoes/estoque/estoque.js"></script>
+</body>
+</html>

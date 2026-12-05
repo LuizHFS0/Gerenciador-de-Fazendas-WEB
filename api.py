@@ -717,6 +717,34 @@ def movimentacoes_funcionario(funcionario_id: int):
                WHERE LOWER(TRIM(e.responsavel)) = LOWER(TRIM(?))
            ) ORDER BY data DESC LIMIT 100""", (nome, nome, nome))}
 
+# ---------- Máquinas: baixa ----------
+MOTIVOS_BAIXA_MAQUINA = ("Venda", "Sucata", "Perda ou Furto")
+
+
+@app.post("/baixaMaquina/{maquina_id}")
+def baixa_maquina(maquina_id: int, d: dict):
+    motivo = d.get("motivo")
+    if motivo not in MOTIVOS_BAIXA_MAQUINA:
+        raise HTTPException(status_code=400, detail="Escolha o motivo da baixa: " + ", ".join(MOTIVOS_BAIXA_MAQUINA).lower() + ".")
+    try:
+        dia = date.fromisoformat(str(d.get("data")))
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Informe a data da baixa.")
+    if dia > date.today():
+        raise HTTPException(status_code=400, detail="A data da baixa não pode ser no futuro.")
+
+    maquina = consultar("SELECT nome FROM maquinas WHERE id = ? AND ativo = 1", (maquina_id,))
+    if not maquina:
+        raise HTTPException(status_code=404, detail="Máquina não encontrada.")
+
+    obs = (d.get("observacoes") or "").strip() or None
+    if executar("""UPDATE maquinas SET ativo = 0, baixa_motivo = ?, baixa_data = ?, baixa_observacoes = ?
+                   WHERE id = ? AND ativo = 1""", (motivo, str(dia), obs, maquina_id)) == 0:
+        raise HTTPException(status_code=404, detail="Máquina não encontrada.")      # outra pessoa deu baixa nesse meio tempo
+
+    registrar_log("Baixa", "maquinas", f'Baixa da máquina "{maquina[0]["nome"]}": {motivo.lower()} em {dia:%d/%m/%Y}')
+    return {"message": f"Baixa registrada ({motivo.lower()})."}
+
 
 # ---------- Utilitários: alertas ----------
 @app.get("/alertas")

@@ -126,32 +126,14 @@ $("btnInformacoes").addEventListener("click", () => {
   window.location.href = `maquina.html?id=${maquina.id}`;
 });
 
-// ---------- Excluir ----------
-$("btnExcluir").addEventListener("click", () => {
+// ---------- Baixa ----------
+$("btnBaixa").addEventListener("click", () => {
   const maquina = maquinas.find(m => m.id === selecionadoId);
   if (!maquina) {
     $("modalErro").showModal();
     return;
   }
-  $("textoExcluir").textContent = `Deseja excluir "${maquina.nome}"?`;
-  $("erroExcluir").hidden = true;
-  $("modalExcluir").showModal();
-});
-
-$("confirmarExcluir").addEventListener("click", async () => {
-  try {
-    const resposta = await fetch(`${API}/excluirMaquina/${selecionadoId}`, { method: "DELETE" });
-    if (!resposta.ok) {
-      const erro = await resposta.json().catch(() => ({}));
-      throw new Error(erro.detail || "Erro ao excluir a máquina.");
-    }
-    $("modalExcluir").close();
-    selecionadoId = null;
-    await carregarMaquinas();
-  } catch (erro) {
-    $("erroExcluir").textContent = erro.message;
-    $("erroExcluir").hidden = false;
-  }
+  window.location.href = `baixa-maquina.html?id=${maquina.id}`;
 });
 
 // ---------- Fechar modais ----------
