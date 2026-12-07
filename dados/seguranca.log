@@ -66,3 +66,10 @@
 {"t": "2026-12-03 00:41:12", "evento": "login_ok", "fazenda": 2, "usuario_id": 1, "usuario": "Ricardo.Felix", "ip": "127.0.0.1", "detalhe": ""}
 {"t": "2026-12-03 19:56:39", "evento": "login_ok", "fazenda": 2, "usuario_id": 1, "usuario": "Ricardo.Felix", "ip": "127.0.0.1", "detalhe": ""}
 {"t": "2026-12-04 20:09:40", "evento": "login_ok", "fazenda": 2, "usuario_id": 1, "usuario": "Ricardo.Felix", "ip": "127.0.0.1", "detalhe": ""}
+{"t": "2026-12-07 09:04:30", "evento": "login_ok", "fazenda": 2, "usuario_id": 1, "usuario": "Ricardo.Felix", "ip": "127.0.0.1", "detalhe": ""}
+{"t": "2026-12-07 09:04:34", "evento": "logout", "fazenda": 2, "usuario_id": 1, "usuario": "Ricardo.Felix", "ip": "127.0.0.1", "detalhe": ""}
+{"t": "2026-12-07 09:04:52", "evento": "login_falhou", "fazenda": null, "usuario_id": null, "usuario": "teste01", "ip": "127.0.0.1", "detalhe": "fazenda=teste"}
+{"t": "2026-12-07 09:04:56", "evento": "login_falhou", "fazenda": null, "usuario_id": null, "usuario": "teste01", "ip": "127.0.0.1", "detalhe": "fazenda=teste"}
+{"t": "2026-12-07 09:05:23", "evento": "login_falhou", "fazenda": 2, "usuario_id": null, "usuario": "Luiz.Silveira", "ip": "127.0.0.1", "detalhe": "fazenda=sonho-meu"}
+{"t": "2026-12-07 09:05:28", "evento": "login_falhou", "fazenda": 2, "usuario_id": null, "usuario": "Luiz.Silveira", "ip": "127.0.0.1", "detalhe": "fazenda=sonho-meu"}
+{"t": "2026-12-07 09:05:38", "evento": "login_ok", "fazenda": 2, "usuario_id": 1, "usuario": "Ricardo.Felix", "ip": "127.0.0.1", "detalhe": ""}

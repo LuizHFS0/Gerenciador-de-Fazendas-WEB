@@ -171,6 +171,22 @@
       <button type="button" id="salvarPesos">Salvar pesos</button>
     </div>
   </dialog>
+  <dialog id="modalSucesso">
+  <h2>Cadastro realizado!</h2>
+  <p id="textoSucesso"></p>
+  <div class="rodape-modal">
+    <button type="button" id="okSucesso">OK</button>
+    </div>
+  </dialog>
+
+  <dialog id="modalSairSemSalvar">
+    <h2>Sair sem salvar?</h2>
+    <p>Você tem alterações não salvas neste cadastro. Se sair agora, elas serão perdidas.</p>
+    <div class="rodape-modal">
+      <button type="button" class="secundario" id="cancelarSairSemSalvar">Continuar editando</button>
+      <button type="button" class="perigo" id="confirmarSairSemSalvar">Sair sem salvar</button>
+    </div>
+  </dialog>
 
   <script src="../../../scripts/sessao.js"></script>
   <script src="../../../scripts/config-fazenda.js"></script>

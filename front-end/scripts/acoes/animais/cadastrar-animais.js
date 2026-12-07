@@ -19,6 +19,43 @@
 
   function mostrarErroCadastro(mensagem) { mostrar(erroCadastro, mensagem); }
 
+  // ---------- Controle de alterações não salvas ----------
+  let formSujo = false;
+  let destinoAposSucesso = "animais.html";
+
+  form.addEventListener("input", () => { formSujo = true; });
+  form.addEventListener("change", () => { formSujo = true; });
+
+  // Aviso nativo do navegador ao fechar aba/recarregar/digitar outra URL.
+  // O texto exibido é controlado pelo navegador, não dá pra customizar.
+  window.addEventListener("beforeunload", e => {
+    if (!formSujo) return;
+    e.preventDefault();
+    e.returnValue = "";
+  });
+
+  function sairSemConfirmar(destino) {
+    formSujo = false; // já vamos sair de propósito, não precisa mais avisar
+    location.href = destino;
+  }
+
+  $("btnCancelarCadastro").addEventListener("click", () => {
+    if (!formSujo) {
+      sairSemConfirmar("animais.html");
+      return;
+    }
+    $("modalSairSemSalvar").showModal();
+  });
+
+  $("confirmarSairSemSalvar").addEventListener("click", () => {
+    $("modalSairSemSalvar").close();
+    sairSemConfirmar("animais.html");
+  });
+
+  $("cancelarSairSemSalvar").addEventListener("click", () => {
+    $("modalSairSemSalvar").close();
+  });
+
   // ---------- Modo do cadastro ----------
   function aplicarModo() {
     const tipo = $("tipoCadastro").value;
@@ -46,14 +83,14 @@
       <select class="g-sexo" aria-label="Sexo">${SEXOS.map(s => `<option>${s}</option>`).join("")}</select>
       <button type="button" class="secundario" aria-label="Remover grupo">×</button>`;
     linha.querySelector("button").addEventListener("click", () => {
-      if ($("gruposParceria").children.length > 1) linha.remove();
+      if ($("gruposParceria").children.length > 1) { linha.remove(); formSujo = true; }
     });
     $("gruposParceria").appendChild(linha);
     linha.querySelector(".g-qtd").focus();
   }
 
   $("tipoCadastro").addEventListener("change", aplicarModo);
-  $("btnMaisGrupo").addEventListener("click", adicionarGrupo);
+  $("btnMaisGrupo").addEventListener("click", () => { adicionarGrupo(); formSujo = true; });
 
   // A lista vem da API toda vez: o que foi criado, renomeado ou desativado em
   // Fazenda → Gestão de lotes já aparece aqui, sem depender de nada fixo na página.
@@ -110,7 +147,11 @@
       const erro = await lerJson(resposta);
       throw new Error(erro.detail || "Erro ao cadastrar o animal.");
     }
-    location.href = "../animais.html";
+
+    formSujo = false;
+    destinoAposSucesso = "animais.html";
+    $("textoSucesso").textContent = `O animal "${nome}" foi cadastrado com sucesso!`;
+    $("modalSucesso").showModal();
   }
 
   // ---------- Cadastro: lote em parceria ou comum ----------
@@ -150,9 +191,19 @@
     }
     if (!r.ok) throw new Error(corpo.detail || "Erro ao cadastrar o lote em parceria.");
 
+    formSujo = false;
+
     if ($("pPesoIndividual").checked) return abrirPesos(corpo.lote_id, corpo.animais);
-    location.href = "../animais.html";
+
+    destinoAposSucesso = "animais.html";
+    $("textoSucesso").textContent = `O lote "${dados.lote.nome}" foi cadastrado com sucesso!`;
+    $("modalSucesso").showModal();
   }
+
+  $("okSucesso").addEventListener("click", () => {
+    $("modalSucesso").close();
+    location.href = destinoAposSucesso;
+  });
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
@@ -189,13 +240,13 @@
     $("modalPesosParceria").showModal();
   }
 
-  $("pularPesos").addEventListener("click", () => { $("modalPesosParceria").close(); location.href = "../animais.html"; });
+  $("pularPesos").addEventListener("click", () => { $("modalPesosParceria").close(); location.href = "animais.html"; });
   $("salvarPesos").addEventListener("click", async () => {
     const pesos = [...document.querySelectorAll("#corpoPesos tr")]
       .map(tr => ({ animal_id: Number(tr.dataset.id), peso: tr.querySelector("input").value }))
       .filter(p => p.peso !== "")
       .map(p => ({ ...p, peso: Number(p.peso) }));
-    if (pesos.length === 0) { $("modalPesosParceria").close(); location.href = "../animais.html"; return; }
+    if (pesos.length === 0) { $("modalPesosParceria").close(); location.href = "animais.html"; return; }
     if (pesos.some(p => !(p.peso > 0))) return mostrar($("erroPesos"), "Os pesos devem ser maiores que zero.");
     try {
       const r = await fetch(`/pesosEntradaLote/${loteDosPesos}`, {
@@ -203,13 +254,11 @@
       });
       if (!r.ok) throw new Error((await lerJson(r)).detail || "Erro ao salvar os pesos.");
       $("modalPesosParceria").close();
-      location.href = "../animais.html";
+      location.href = "animais.html";
     } catch (e) {
       mostrar($("erroPesos"), e.message);
     }
   });
-
-  $("btnCancelarCadastro").addEventListener("click", () => { location.href = "../animais.html"; });
 
   aplicarModo();
 })();
